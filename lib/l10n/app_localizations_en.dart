@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -168,6 +169,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classroomQueryDesc =>
       'Check classroom availability and borrowing status';
+
+  @override
+  String get classroomSearchHint => 'Search classrooms, e.g. 一教A101 or A101';
+
+  @override
+  String get classroomSearchGroupFailed =>
+      'Failed to load this building. Tap to retry';
+
+  @override
+  String classroomSearchGroupCount(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString matches',
+      one: '1 match',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get utilitiesSection => 'Utilities';
@@ -1297,6 +1321,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many requests, please try again later';
 
   @override
+  String get planCompletionSearchHint => 'Search course name';
+
+  @override
+  String get planCompletionSearchTip =>
+      'Enter a keyword to search courses in the training program. Tap a result to jump to its position in the program.';
+
+  @override
+  String get planCompletionSearchEmpty => 'No matching courses';
+
+  @override
   String get ccylTitle => 'Second Classroom';
 
   @override
@@ -1564,6 +1598,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get networkDeviceOperationSuccess => 'Operation successful';
+
+  @override
+  String get showPrivacyInfo => 'Show personal information';
+
+  @override
+  String get hidePrivacyInfo => 'Hide personal information';
 
   @override
   String get passpointTitle => 'Passive Authentication';

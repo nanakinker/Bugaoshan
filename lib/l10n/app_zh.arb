@@ -55,6 +55,26 @@
   "campus": "校园",
   "classroomQuery": "教室查询",
   "classroomQueryDesc": "查询教室空闲、借用和上课信息",
+  "classroomSearchHint": "搜索教室，如 一教A101 或 A101",
+  "@classroomSearchHint": {
+    "description": "教室搜索输入框的占位提示。",
+    "type": "text"
+  },
+  "classroomSearchGroupFailed": "该楼栋加载失败，点此重试",
+  "@classroomSearchGroupFailed": {
+    "description": "教室搜索中某一楼栋分组加载失败时的提示。",
+    "type": "text"
+  },
+  "classroomSearchGroupCount": "命中 {count} 间",
+  "@classroomSearchGroupCount": {
+    "description": "教室搜索结果中每个楼栋分组的命中数量。",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "compact"
+      }
+    }
+  },
   "utilitiesSection": "实用功能",
   "academicSection": "学业",
   "moreFeaturesTitle": "更多功能",
@@ -489,6 +509,9 @@
   "planCompletionCourses": "课程",
   "planCompletionPlanFallback": "培养方案",
   "planCompletionRateLimited": "请勿频繁刷新，请稍后再试",
+  "planCompletionSearchHint": "搜索课程名称",
+  "planCompletionSearchTip": "输入课程名关键词查找课程，点击结果可直接定位到方案中的位置",
+  "planCompletionSearchEmpty": "未找到匹配的课程",
   "ccylTitle": "第二课堂",
   "ccylDesc": "查看活动、参与活动、预约活动",
   "ccylSearchActivities": "活动搜索",
@@ -590,6 +613,8 @@
   "networkDeviceForceOffline": "强制下线",
   "networkDeviceConfirmOffline": "确定要下线该设备吗？",
   "networkDeviceOperationSuccess": "操作成功",
+  "showPrivacyInfo": "显示隐私信息",
+  "hidePrivacyInfo": "隐藏隐私信息",
   "passpointTitle": "无感认证",
   "passpointDesc": "绑定设备 MAC，接入校园网自动认证",
   "passpointAddDevice": "添加无感设备",

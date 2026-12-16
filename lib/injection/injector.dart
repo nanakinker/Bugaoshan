@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
@@ -446,10 +447,12 @@ void _configureAsyncDependencies() {
   getIt.registerSingletonAsync<UpdateProvider>(() async {
     await getIt.isReady<UpdateService>();
     await getIt.isReady<AppInfoProvider>();
+    await getIt.isReady<AppConfigProvider>();
     return UpdateProvider(
       getIt<UpdateService>(),
       getIt<AppInfoProvider>(),
       DownloadNotificationService(),
+      getIt<AppConfigProvider>(),
     );
   });
   getIt.registerSingletonAsync<BackgroundCacheService>(() async {
@@ -564,9 +567,6 @@ void _configureAsyncDependencies() {
         }
         if (getIt.isRegistered<FitnessTestProvider>()) {
           getIt<FitnessTestProvider>().clear();
-        }
-        if (getIt.isRegistered<NetworkDeviceProvider>()) {
-          getIt<NetworkDeviceProvider>().clear();
         }
         if (getIt.isRegistered<ZhhqRepairProvider>()) {
           getIt<ZhhqRepairProvider>().clear();

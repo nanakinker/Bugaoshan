@@ -397,6 +397,24 @@ abstract class AppLocalizations {
   /// **'Check classroom availability and borrowing status'**
   String get classroomQueryDesc;
 
+  /// Placeholder of the classroom search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search classrooms, e.g. 一教A101 or A101'**
+  String get classroomSearchHint;
+
+  /// Shown inside one failed building group of a classroom search.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load this building. Tap to retry'**
+  String get classroomSearchGroupFailed;
+
+  /// Number of matching classrooms shown in a search group header.
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 match} other{{count} matches}}'**
+  String classroomSearchGroupCount(int count);
+
   /// No description provided for @utilitiesSection.
   ///
   /// In en, this message translates to:
@@ -2491,6 +2509,24 @@ abstract class AppLocalizations {
   /// **'Too many requests, please try again later'**
   String get planCompletionRateLimited;
 
+  /// No description provided for @planCompletionSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search course name'**
+  String get planCompletionSearchHint;
+
+  /// No description provided for @planCompletionSearchTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a keyword to search courses in the training program. Tap a result to jump to its position in the program.'**
+  String get planCompletionSearchTip;
+
+  /// No description provided for @planCompletionSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching courses'**
+  String get planCompletionSearchEmpty;
+
   /// No description provided for @ccylTitle.
   ///
   /// In en, this message translates to:
@@ -3012,6 +3048,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Operation successful'**
   String get networkDeviceOperationSuccess;
+
+  /// No description provided for @showPrivacyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Show personal information'**
+  String get showPrivacyInfo;
+
+  /// No description provided for @hidePrivacyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide personal information'**
+  String get hidePrivacyInfo;
 
   /// No description provided for @passpointTitle.
   ///

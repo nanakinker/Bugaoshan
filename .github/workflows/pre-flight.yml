@@ -62,6 +62,13 @@ jobs:
         # 这里把 lib/scu_backend 的依赖方向变成可执行检查，既有债务走显式白名单。
         run: python3 .github/scripts/check_layering.py
 
+      - name: Markdown Emphasis Guard
+        # CommonMark 的 ** 不是「成对出现就生效」：闭合标记后面紧跟汉字时
+        # （如「……不是只存储在本机。**学校或其他运营方决定……」）按左右翼规则
+        # 无法闭合，渲染结果里星号会原样露出来。docs/legal/ 的协议直接作为
+        # asset 打包进 App，这类问题会出现在用户看到的页面上，需要拦住。
+        run: python3 .github/scripts/check_markdown_emphasis.py
+
       - name: Verify Clean Working Tree after Code Generation
         run: |
           git status --porcelain
@@ -83,9 +90,8 @@ jobs:
       - name: Pre-release Metadata & Consistency Check
         run: |
           if [ "${{ github.base_ref }}" = "main" ]; then
-            # preview -> main 的发布 PR：按 pubspec 目标做正式版严格检查。
-            VERSION=$(grep -m1 '^version:' pubspec.yaml | sed 's/^version:[[:space:]]*//; s/+.*//')
-            python3 tool/pre_release_check.py "$VERSION"
+            # preview -> main 的发布 PR：按 CHANGELOG 目标版本做正式版严格检查。
+            python3 tool/pre_release_check.py --formal
           else
             # 日常 PR / push：只校验 CHANGELOG 状态与不变量。
             python3 tool/pre_release_check.py
@@ -253,7 +259,7 @@ jobs:
         if: steps.deps.outputs.changed == 'true'
         uses: subosito/flutter-action@f2c4f6686ca8e8d6e6d0f28410eeef506ed66aff # v2.18.0
         with:
-          flutter-version: "3.44.9"
+          flutter-version: "3.47.9"
           channel: "stable"
           cache: true
 

@@ -4,12 +4,12 @@
 
 # 🏔️ 不高山上 · Bugaoshan
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.10-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![License](https://img.shields.io/badge/License-AGPL3.0-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%E2%9C%93-34a853?logo=android&logoColor=white)](https://flutter.dev)
 [![Status](https://img.shields.io/badge/Status-Experimental-orange)](https://github.com/nanakinker/Bugaoshan/releases)
-[![Version](https://img.shields.io/badge/Version-2.6.1-blue)](https://github.com/nanakinker/Bugaoshan/releases)
+[![Version](https://img.shields.io/badge/Version-2.6.2-blue)](https://github.com/nanakinker/Bugaoshan/releases)
 [![Downloads](https://img.shields.io/github/downloads/The-Brotherhood-of-SCU/Bugaoshan/total?style=flat-square&logo=github&label=Downloads)](https://github.com/The-Brotherhood-of-SCU/Bugaoshan/releases)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Android%20%7C%20iOS%20%7C%20Windows%20%7C%20macOS-blue)](https://flutter.dev)
 
@@ -175,7 +175,7 @@ GlassScaffold
 按平台选择下载：
 
 - Android: [GitHub Releases](https://github.com/The-Brotherhood-of-SCU/Bugaoshan/releases)、[F-Droid](https://f-droid.org/packages/io.github.the_brotherhood_of_scu.bugaoshan)
-- iOS: [App Store](https://apps.apple.com/cn/app/%E4%B8%8D%E9%AB%98%E5%B1%B1%E4%B8%8A/id6813305962)、[AltStore/SideStore](https://wjj-8283.github.io/Bugaoshan-sidestore/)
+- iOS: [App Store](https://apps.apple.com/cn/app/%E4%B8%8D%E9%AB%98%E5%B1%B1%E4%B8%8A/id6813305962)、[AltStore/SideStore](https://scubro.dev/Bugaoshan-sidestore/)
 - macOS: [App Store](https://apps.apple.com/cn/app/%E4%B8%8D%E9%AB%98%E5%B1%B1%E4%B8%8A/id6813305962)、[macOS Releases](https://github.com/wjlfish/Bugaoshan-macos/releases)
 - Windows / Linux: [GitHub Releases](https://github.com/The-Brotherhood-of-SCU/Bugaoshan/releases)
 - HarmonyOS: 正在邀测中，[AppGallery 应用测试](https://appgallery.huawei.com/apptest/4R0ngHwSmNP) 或加入官方 QQ 群（1102483776）讨论反馈
@@ -186,10 +186,10 @@ GlassScaffold
 本仓库 `feat/liquid-glass-dock` 分支上的**液态玻璃版本**为个人实验构建，
 仅支持**安卓手机**，不含 iOS / Windows / macOS / 安卓平板。
 
-**当前版本 v2.6.1** —— 已并入上游 `preview` 分支的全部改动
-（内容对应上游 2.6.1-preview.5：图书馆打印与扫描、望江研究生活动室预约、
-诊断日志本机保留、课表数字日期与格式设置、第二课堂顶部页签与左右滑动、
-「网络加速」、Windows/Linux 图标修复等），
+**当前版本 v2.6.2** —— 已并入上游 `preview` 分支的全部改动
+（内容对应上游 2.6.1-preview.9：教室查询支持关键词搜索并按教学楼分组、
+底层 Flutter 与主要依赖升级、打开 App 不再提前登录全部校内系统、
+系统字体放大后课表可滚动、F-Droid 覆盖安装残留更新红点、退出登录后不再自动登录等），
 并在此基础上把液态玻璃从导航栏扩展到**全项目界面控件**：
 
 | 内容 | 说明 |

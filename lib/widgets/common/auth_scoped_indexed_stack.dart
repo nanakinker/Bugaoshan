@@ -173,7 +173,19 @@ class _AuthScopedIndexedStackState extends State<AuthScopedIndexedStack>
     final visibleIds = widget.visibleIds;
     if (visibleIds.isEmpty) return const SizedBox.shrink();
 
-    for (final id in visibleIds) {
+    final selectedIndex = widget.selectedIndex.clamp(0, visibleIds.length - 1);
+    final selectedId = visibleIds[selectedIndex];
+
+    final prevIndex = _previousIndex?.clamp(0, visibleIds.length - 1);
+    final prevId = (prevIndex != null && prevIndex != selectedIndex)
+        ? visibleIds[prevIndex]
+        : null;
+
+    // 只为当前页与切换动画中的上一页创建 State。
+    // 若启动时把全部 dock 页一次建出来，各页的 initState 会同时发起认证与
+    // 请求，使「按需认证」退化成「启动即认证」。已建过的页仍留在缓存中，
+    // 来回切换不会重建。
+    for (final id in [selectedId, ?prevId]) {
       _pageCache.putIfAbsent(
         id,
         () => KeyedSubtree(
@@ -187,20 +199,12 @@ class _AuthScopedIndexedStackState extends State<AuthScopedIndexedStack>
         .toList()
         .forEach(_pageCache.remove);
 
-    final selectedIndex = widget.selectedIndex.clamp(0, visibleIds.length - 1);
-    final selectedId = visibleIds[selectedIndex];
-
-    final prevIndex = _previousIndex?.clamp(0, visibleIds.length - 1);
-    final prevId = (prevIndex != null && prevIndex != selectedIndex)
-        ? visibleIds[prevIndex]
-        : null;
-
     return ClipRect(
       child: Stack(
         fit: StackFit.expand,
         clipBehavior: Clip.hardEdge,
         children: visibleIds.map((id) {
-          final child = _pageCache[id]!;
+          final child = _pageCache[id];
           final isSelected = (id == selectedId);
           final isPrevious = (id == prevId);
           // 只有当前页与滑动过渡中的上一页需要绘制。
@@ -216,6 +220,11 @@ class _AuthScopedIndexedStackState extends State<AuthScopedIndexedStack>
             // 保留状态但不绘制：包一层 SizedBox.shrink 让 widget 被卸载
             // 绘制，同时 _pageCache 仍持有实例，状态与滚动位置不丢。
             return const SizedBox.shrink();
+          }
+
+          // 尚未访问过的页不进入树：用零尺寸占位，避免首帧闪现上一页内容。
+          if (child == null) {
+            return const Offstage(offstage: true, child: SizedBox.shrink());
           }
 
           final slideAnim = isPrevious ? _slideAnimOut : _slideAnimIn;

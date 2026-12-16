@@ -10,6 +10,7 @@ import 'package:bugaoshan/widgets/common/adaptive_widgets.dart';
 import 'package:bugaoshan/widgets/common/info_row.dart';
 import 'package:bugaoshan/widgets/common/loading_widgets.dart';
 import 'package:bugaoshan/widgets/common/login_required_widget.dart';
+import 'package:bugaoshan/widgets/common/on_demand_scu_session.dart';
 import 'package:bugaoshan/widgets/common/retryable_error_widget.dart';
 import 'package:bugaoshan/widgets/common/styled_card.dart';
 import 'package:bugaoshan/widgets/route/router_utils.dart';
@@ -29,8 +30,13 @@ class PasspointPage extends StatefulWidget {
   State<PasspointPage> createState() => _PasspointPageState();
 }
 
-class _PasspointPageState extends State<PasspointPage> {
+class _PasspointPageState extends State<PasspointPage>
+    with OnDemandScuSession<PasspointPage> {
   bool _privacyHidden = true;
+
+  @override
+  Future<void> ensureOnDemandSession() =>
+      getIt<PasspointProvider>().ensureSession();
 
   @override
   Widget build(BuildContext context) {
@@ -141,9 +147,8 @@ class _PasspointPageState extends State<PasspointPage> {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: scheme.onErrorContainer),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: scheme.onErrorContainer),
             ),
           ),
           TextButton(onPressed: onRetry, child: Text(l10n.retry)),
@@ -306,9 +311,8 @@ class _PasspointPageState extends State<PasspointPage> {
                     Flexible(
                       child: Text(
                         device.userMac,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontFamily: 'monospace',
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(fontFamily: 'monospace'),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -510,9 +514,8 @@ class _AddDeviceSheetState extends State<_AddDeviceSheet> {
               children: [
                 Text(
                   l10n.passpointAddDevice,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 20),
                 TextFormField(
@@ -593,9 +596,9 @@ class _AddDeviceSheetState extends State<_AddDeviceSheet> {
                             _errorText!,
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onErrorContainer,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onErrorContainer,
                                 ),
                           ),
                         ),

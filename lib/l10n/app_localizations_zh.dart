@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -156,6 +157,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get classroomQueryDesc => '查询教室空闲、借用和上课信息';
+
+  @override
+  String get classroomSearchHint => '搜索教室，如 一教A101 或 A101';
+
+  @override
+  String get classroomSearchGroupFailed => '该楼栋加载失败，点此重试';
+
+  @override
+  String classroomSearchGroupCount(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    return '命中 $countString 间';
+  }
 
   @override
   String get utilitiesSection => '实用功能';
@@ -1255,6 +1272,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planCompletionRateLimited => '请勿频繁刷新，请稍后再试';
 
   @override
+  String get planCompletionSearchHint => '搜索课程名称';
+
+  @override
+  String get planCompletionSearchTip => '输入课程名关键词查找课程，点击结果可直接定位到方案中的位置';
+
+  @override
+  String get planCompletionSearchEmpty => '未找到匹配的课程';
+
+  @override
   String get ccylTitle => '第二课堂';
 
   @override
@@ -1518,6 +1544,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get networkDeviceOperationSuccess => '操作成功';
+
+  @override
+  String get showPrivacyInfo => '显示隐私信息';
+
+  @override
+  String get hidePrivacyInfo => '隐藏隐私信息';
 
   @override
   String get passpointTitle => '无感认证';

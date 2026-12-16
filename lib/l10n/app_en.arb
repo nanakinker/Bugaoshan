@@ -55,6 +55,26 @@
   "campus": "Campus",
   "classroomQuery": "Classroom Query",
   "classroomQueryDesc": "Check classroom availability and borrowing status",
+  "classroomSearchHint": "Search classrooms, e.g. 一教A101 or A101",
+  "@classroomSearchHint": {
+    "description": "Placeholder of the classroom search field.",
+    "type": "text"
+  },
+  "classroomSearchGroupFailed": "Failed to load this building. Tap to retry",
+  "@classroomSearchGroupFailed": {
+    "description": "Shown inside one failed building group of a classroom search.",
+    "type": "text"
+  },
+  "classroomSearchGroupCount": "{count,plural, =1{1 match} other{{count} matches}}",
+  "@classroomSearchGroupCount": {
+    "description": "Number of matching classrooms shown in a search group header.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "compact"
+      }
+    }
+  },
   "utilitiesSection": "Utilities",
   "academicSection": "Academic",
   "moreFeaturesTitle": "More Features",
@@ -523,6 +543,9 @@
   "planCompletionCourses": "Courses",
   "planCompletionPlanFallback": "Training Program",
   "planCompletionRateLimited": "Too many requests, please try again later",
+  "planCompletionSearchHint": "Search course name",
+  "planCompletionSearchTip": "Enter a keyword to search courses in the training program. Tap a result to jump to its position in the program.",
+  "planCompletionSearchEmpty": "No matching courses",
   "ccylTitle": "Second Classroom",
   "ccylDesc": "Browse activities, participate, make reservations",
   "ccylSearchActivities": "Activity Search",
@@ -624,6 +647,8 @@
   "networkDeviceForceOffline": "Force Offline",
   "networkDeviceConfirmOffline": "Are you sure you want to offline this device?",
   "networkDeviceOperationSuccess": "Operation successful",
+  "showPrivacyInfo": "Show personal information",
+  "hidePrivacyInfo": "Hide personal information",
   "passpointTitle": "Passive Authentication",
   "passpointDesc": "Bind device MAC to auto authenticate on campus network",
   "passpointAddDevice": "Add Device",
